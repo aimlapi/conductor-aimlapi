@@ -39,6 +39,7 @@ public class EnvVariableSecretsDAO implements SecretsDAO {
                     "COHERE_API_KEY",
                     "XAI_API_KEY",
                     "PERPLEXITY_API_KEY",
+                    "AIMLAPI_API_KEY",
                     "HUGGINGFACE_API_KEY",
                     "STABILITY_API_KEY",
                     "AZURE_OPENAI_API_KEY",

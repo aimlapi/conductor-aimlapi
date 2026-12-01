@@ -61,6 +61,9 @@ public final class KnownProviderEnvVars {
                     // Perplexity
                     "PERPLEXITY_API_KEY",
                     "PERPLEXITY_BASE_URL",
+                    // AI/ML API
+                    "AIMLAPI_API_KEY",
+                    "AIMLAPI_BASE_URL",
                     // HuggingFace
                     "HUGGINGFACE_API_KEY",
                     "HUGGINGFACE_API_TOKEN",

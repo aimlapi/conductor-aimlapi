@@ -30,6 +30,7 @@ The Conductor AI module provides built-in integration with 13 popular LLM provid
 | **HuggingFace** | ✅ | ❌ | ❌ | ❌ | ❌ | Llama 3.x, Mistral 7B, Zephyr |
 | **Ollama** | ✅ | ✅ | ❌ | ❌ | ❌ | Llama 3.x, Mistral, Phi, nomic-embed-text (local deployment) |
 | **LiteLLM** | ✅ | ❌ | ❌ | ❌ | ❌ | 100+ models via [LiteLLM proxy](https://docs.litellm.ai/) (OpenAI, Anthropic, Azure, Bedrock, Vertex, etc.) |
+| **AI/ML API** | ✅ | ❌ | ❌ | ❌ | ❌ | OpenAI, Anthropic, Google, DeepSeek and other chat models via [AI/ML API](https://aimlapi.com) (e.g. `openai/gpt-4.1-mini`, `anthropic/claude-sonnet-4.6`) |
 | **Stability AI** | ❌ | ❌ | ✅ | ❌ | ❌ | SD3.5 Large/Medium, Stable Image Core, Stable Image Ultra |
 
 ### Vector Database Providers
@@ -642,6 +643,32 @@ Set `llmProvider` to `litellm` in your workflow tasks and use any model supporte
 
 > **Note**: Set `drop_params: true` in your LiteLLM proxy config (`litellm_settings`) so provider-unsupported parameters (e.g. `frequency_penalty` for Anthropic) are silently dropped instead of causing 400 errors.
 
+#### AI/ML API
+
+[AI/ML API](https://aimlapi.com) exposes chat models from many vendors (OpenAI, Anthropic, Google, DeepSeek, and others) behind one OpenAI-compatible Chat Completions endpoint and one API key.
+
+```properties
+conductor.ai.aimlapi.api-key=${AIMLAPI_API_KEY}
+conductor.ai.aimlapi.base-url=https://api.aimlapi.com/v1
+```
+
+| Property | Required | Default | Description |
+|----------|:--------:|---------|-------------|
+| `api-key` | ✅ | - | AI/ML API key from [aimlapi.com/app/keys](https://aimlapi.com/app/keys) |
+| `base-url` | ❌ | `https://api.aimlapi.com/v1` | API base URL |
+
+**Usage:**
+
+Set `llmProvider` to `aimlapi` and use a model id from the [model list](https://api.aimlapi.com/v1/models) (entries with `type` `openai/chat-completions`):
+
+```json
+{
+  "llmProvider": "aimlapi",
+  "model": "openai/gpt-4.1-mini",
+  "messages": [...]
+}
+```
+
 #### HuggingFace
 
 ```properties
@@ -709,6 +736,7 @@ The AI module reads from standard environment variables automatically. Set the e
 | Cohere | `COHERE_API_KEY` | API key from [dashboard.cohere.com](https://dashboard.cohere.com/) |
 | Grok / xAI | `XAI_API_KEY` | API key from [x.ai](https://x.ai/) |
 | Perplexity | `PERPLEXITY_API_KEY` | API key from [perplexity.ai](https://www.perplexity.ai/) |
+| AI/ML API | `AIMLAPI_API_KEY` | API key from [aimlapi.com/app/keys](https://aimlapi.com/app/keys) |
 | HuggingFace | `HUGGINGFACE_API_KEY` | Token from [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) |
 | LiteLLM | `LITELLM_BASE_URL` | LiteLLM proxy URL (required - e.g., `http://litellm-proxy:4000`) |
 | LiteLLM | `LITELLM_API_KEY` | LiteLLM proxy API key (optional - only if proxy has auth enabled) |

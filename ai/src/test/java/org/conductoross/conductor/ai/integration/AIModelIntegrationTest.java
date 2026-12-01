@@ -22,6 +22,8 @@ import org.conductoross.conductor.ai.model.ChatCompletion;
 import org.conductoross.conductor.ai.model.EmbeddingGenRequest;
 import org.conductoross.conductor.ai.model.LLMResponse;
 import org.conductoross.conductor.ai.model.ToolSpec;
+import org.conductoross.conductor.ai.providers.aimlapi.AimlApi;
+import org.conductoross.conductor.ai.providers.aimlapi.AimlApiConfiguration;
 import org.conductoross.conductor.ai.providers.anthropic.Anthropic;
 import org.conductoross.conductor.ai.providers.anthropic.AnthropicConfiguration;
 import org.conductoross.conductor.ai.providers.azureopenai.AzureOpenAI;
@@ -156,6 +158,11 @@ public class AIModelIntegrationTest {
         return StringUtils.isNotBlank(accessKey)
                 && !accessKey.equals("your-aws-access-key")
                 && StringUtils.isNotBlank(secretKey);
+    }
+
+    static boolean isAimlApiConfigured() {
+        String key = System.getenv("AIMLAPI_API_KEY");
+        return StringUtils.isNotBlank(key) && !key.equals("your-aimlapi-api-key");
     }
 
     static boolean isPerplexityConfigured() {
@@ -1545,6 +1552,57 @@ public class AIModelIntegrationTest {
         @DisplayName("Model provider name")
         void testModelProviderName() {
             assertEquals("perplexity", perplexity.getModelProvider());
+        }
+    }
+
+    // ========================================================================
+    // AI/ML API Tests
+    // ========================================================================
+
+    @Nested
+    @DisplayName("AI/ML API Integration Tests")
+    @EnabledIf(
+            "org.conductoross.conductor.ai.integration.AIModelIntegrationTest#isAimlApiConfigured")
+    @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+    class AimlApiTests {
+
+        private AimlApi aimlApi;
+
+        @BeforeAll
+        void setup() {
+            AimlApiConfiguration config = new AimlApiConfiguration();
+            config.setApiKey(System.getenv("AIMLAPI_API_KEY"));
+            config.setBaseURL(System.getenv("AIMLAPI_BASE_URL"));
+            aimlApi = new AimlApi(config, testHttpClient());
+        }
+
+        @Test
+        @DisplayName("Chat completion with AI/ML API")
+        void testChatCompletion() {
+            ChatModel chatModel = aimlApi.getChatModel();
+            assertNotNull(chatModel);
+
+            ChatCompletion input = new ChatCompletion();
+            input.setModel("openai/gpt-4.1-mini");
+            input.setMaxTokens(50);
+            input.setTemperature(0.0);
+
+            var chatOptions = aimlApi.getChatOptions(input);
+            Prompt prompt = new Prompt(TEST_PROMPT, chatOptions);
+
+            ChatResponse response = chatModel.call(prompt);
+
+            assertNotNull(response);
+            assertNotNull(response.getResult());
+            String text = response.getResult().getOutput().getText();
+            assertNotNull(text);
+            assertTrue(text.contains("4"), "Expected response to contain '4', got: " + text);
+        }
+
+        @Test
+        @DisplayName("Model provider name")
+        void testModelProviderName() {
+            assertEquals("aimlapi", aimlApi.getModelProvider());
         }
     }
 }

@@ -21,6 +21,7 @@ import org.conductoross.conductor.ai.AIModelProvider;
 import org.conductoross.conductor.ai.ModelConfiguration;
 import org.conductoross.conductor.ai.agentspan.runtime.credentials.CredentialResolutionService;
 import org.conductoross.conductor.ai.model.LLMWorkerInput;
+import org.conductoross.conductor.ai.providers.aimlapi.AimlApiConfiguration;
 import org.conductoross.conductor.ai.providers.anthropic.AnthropicConfiguration;
 import org.conductoross.conductor.ai.providers.azureopenai.AzureOpenAIConfiguration;
 import org.conductoross.conductor.ai.providers.cohere.CohereAIConfiguration;
@@ -70,6 +71,7 @@ public class AgentspanAIModelProvider extends AIModelProvider {
                     Map.entry("cohere", "COHERE_API_KEY"),
                     Map.entry("grok", "XAI_API_KEY"),
                     Map.entry("perplexity", "PERPLEXITY_API_KEY"),
+                    Map.entry("aimlapi", "AIMLAPI_API_KEY"),
                     Map.entry("huggingface", "HUGGINGFACE_API_KEY"),
                     Map.entry("azureopenai", "AZURE_OPENAI_API_KEY"),
                     Map.entry("gemini", "GEMINI_API_KEY"),
@@ -84,6 +86,7 @@ public class AgentspanAIModelProvider extends AIModelProvider {
                     Map.entry("cohere", "COHERE_BASE_URL"),
                     Map.entry("grok", "GROK_BASE_URL"),
                     Map.entry("perplexity", "PERPLEXITY_BASE_URL"),
+                    Map.entry("aimlapi", "AIMLAPI_BASE_URL"),
                     Map.entry("azureopenai", "AZURE_OPENAI_BASE_URL"),
                     Map.entry("ollama", "OLLAMA_BASE_URL"));
 
@@ -307,6 +310,8 @@ public class AgentspanAIModelProvider extends AIModelProvider {
                     }
                     case "perplexity" ->
                             new PerplexityAIConfiguration(apiKey, baseUrl, conductorAiHttpClient);
+                    case "aimlapi" ->
+                            new AimlApiConfiguration(apiKey, baseUrl, conductorAiHttpClient);
                     case "gemini", "google_gemini" -> null; // Handled below
                     default -> null;
                 };

@@ -69,6 +69,7 @@ public class ProviderController {
                     "cohere",
                     "grok",
                     "perplexity",
+                    "aimlapi",
                     "huggingface",
                     "ollama");
 
